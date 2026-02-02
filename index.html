@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Valentine Proposal ❤️</title>
+
+<style>
+:root{
+  --primary:#ff2e63;
+  --bg1:#ff4e75;
+  --bg2:#ff8fa3;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.container{
+  z-index:5;
+  padding:20px;
+}
+
+h1{
+  font-size:clamp(1.6rem,5vw,2.5rem);
+  margin-bottom:30px;
+  text-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.buttons{
+  position:relative;
+  height:70px;
+}
+
+button{
+  padding:14px 28px;
+  font-size:1rem;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+  position:absolute;
+}
+
+button:active{
+  transform:scale(.95);
+}
+
+#yesBtn{
+  background:var(--primary);
+  color:white;
+  left:50%;
+  transform:translateX(-120%);
+  box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+#noBtn{
+  background:white;
+  color:var(--primary);
+  left:50%;
+  transform:translateX(20%);
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  animation:floatUp linear forwards;
+  will-change:transform,opacity;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+
+.heart::before{top:-10px;}
+.heart::after{left:-10px;}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg);opacity:1;}
+  100%{transform:translateY(-120vh) rotate(45deg);opacity:0;}
+}
+
+/* Fireworks */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="question">Will you be my Valentine's Shravya? ❤️</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+
+/* ---- Move NO button (desktop + mobile safe) ---- */
+function moveNoButton(){
+  const btnWidth = noBtn.offsetWidth;
+  const btnHeight = noBtn.offsetHeight;
+
+  const maxX = window.innerWidth - btnWidth - 20;
+  const maxY = window.innerHeight - btnHeight - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transform = "none";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", function(e){
+  e.preventDefault();
+  moveNoButton();
+});
+
+/* ---- YES Click ---- */
+yesBtn.addEventListener("click", ()=>{
+  question.innerText = "I knew you would say yes baby ❤️🔥";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  startFireworks();
+});
+
+/* ---- Floating Hearts ---- */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.bottom = "-20px";
+  heart.style.animationDuration = (Math.random()*3+4)+"s";
+
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart, 400);
+
+/* ---- Fireworks ---- */
+function startFireworks(){
+  setInterval(()=>{
+    createExplosion(
+      Math.random()*window.innerWidth,
+      Math.random()*window.innerHeight/1.5
+    );
+  },600);
+}
+
+function createExplosion(x,y){
+  const particles = 40;
+  for(let i=0;i<particles;i++){
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+
+    particle.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    particle.style.left = x+"px";
+    particle.style.top = y+"px";
+
+    document.body.appendChild(particle);
+
+    const angle = Math.random()*2*Math.PI;
+    const velocity = Math.random()*150+50;
+
+    const dx = Math.cos(angle)*velocity;
+    const dy = Math.sin(angle)*velocity;
+
+    particle.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${dx}px,${dy}px)`,opacity:0}
+    ],{
+      duration:1200,
+      easing:"ease-out"
+    });
+
+    setTimeout(()=>particle.remove(),1200);
+  }
+}
+</script>
+
+</body>
+</html>
